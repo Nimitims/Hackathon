@@ -1,0 +1,28 @@
+main:has(.auth){background:rgba(24,24,24,1.000);border-radius:0px;border:0;box-shadow:inset 0px 87px 179.3000030517578px 0px rgba(253,253,253,0.040);min-height:max(100svh,660px)}
+.auth:not(.profile):has(.email),.auth.profile:has(.portrait){width:min(440px,calc(100vw - 40px));height:597px;top:-13.5px;margin:0;position:relative}
+.auth:has(.portrait).profile{height:422px;top:-62px;left:clamp(0px,calc((100vw - 520px)/24),38px)}
+.auth h1:has(+.email),.auth.profile h1:has(+p){font-size:0;height:47px;margin:0;background:url(auth-0.svg) center center / min(348px,100%) auto no-repeat}
+.auth.profile h1:has(+p){height:49px;background-image:url(auth-1.svg);background-size:contain}
+.auth .email,.auth .sso,.auth .primary{min-height:0;font-family:Inter,system-ui,sans-serif}
+.auth .email{margin-top:26px;background:rgba(226,227,229,0.100);border-radius:20px;border:0;box-shadow:0px -2px 15px 0px rgba(0,0,0,0.250),inset 0px -2px 2px 0px rgba(0,0,0,0.100)}
+.auth .sso{background:rgba(255,255,255,0.040);border-radius:999px;border:0;box-shadow:inset 0px 0px 0px 0.5px rgba(255,255,255,0.100)}
+.auth .email .provider,.auth .sso .provider{display:inline-block;width:18px;height:18px;vertical-align:middle;font-size:0;background:url(auth-2.svg) center/contain no-repeat}
+.auth .sso .provider{width:16px;height:16px;background-image:url(auth-3.svg)}
+.auth .division{height:22px;margin:16px 0}
+.auth .field{margin:0 0 16px!important;height:71px;grid-template-rows:15px 48px;gap:8px!important}
+.auth input:not([type=file]){background:rgba(24,24,24,1.000);border-radius:8px;border:0.6666669845581055px solid rgba(51,51,51,1.000);box-shadow:none;padding-inline:11px;font:13px Inter,system-ui,sans-serif}
+.auth .primary{background:rgba(61,40,186,1.000);border-radius:12px;border:0;box-shadow:0px 1px 2px 0px rgba(0,0,0,0.150),inset 0px -2px 2px 0px rgba(0,0,0,0.100),inset 0px 1px 2px 0px rgba(255,255,255,0.250);width:min(288px,100%);height:44px;margin:0}
+.auth:has(.email) .primary{margin-top:48px}
+.auth:has(.email) p{margin:16px auto 0;line-height:20px}
+.auth:has(.email) .legal{line-height:18px;margin-top:20px}
+.auth.profile:has(.portrait) p{width:min(350px,100%);height:38px;margin:8px auto 0}
+.auth.profile .portrait{margin:48px auto 57px}
+.auth.profile:has(.portrait) .primary{margin-top:34px}
+@media(max-width:500px){.auth.profile:has(.portrait){left:0}}
+.auth.login h1:has(+.email){font:500 44px/1.1 Georgia,serif;background:none}
+.auth :disabled{cursor:default;color:#a1a1a1}
+.auth a{color:#f5f5f5;text-underline-offset:3px}
+.auth .portrait{position:relative}
+.auth .portrait input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.auth :focus-visible,.auth .portrait:focus-within,.invite a:focus-visible{outline:2px solid #9b87ff;outline-offset:3px}
+.invite{max-width:min(440px,90vw);overflow-wrap:anywhere}.invite h1{margin:0 0 24px}

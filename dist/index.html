@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<script>
+  const entry = new URLSearchParams(location.search);
+  if (!entry.has("project") && !entry.has("demo") && !location.hash) location.replace("home-frame.html");
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bloom checkout · Show Your Work</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#181818;color:#eee;font:14px system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid #a48bfa;outline-offset:3px}
+.app{--panel:min(390px,90vw);--reserve:0px;min-height:100dvh}.app.open{--reserve:calc(var(--panel) + 16px)}
+header{height:60px;display:flex;align-items:center;padding:0 16px;position:relative;z-index:2}
+.project,.menu,dialog{background:#282828;border:1px solid #3d3d3d;border-radius:16px;color:#eee;box-shadow:inset 0 1px #ffffff0d}
+.project{height:38px;padding:0 12px}.menu{position:absolute;top:53px;left:16px;padding:5px;box-shadow:0 10px 30px #0005}
+.menu button,dialog button{display:block;background:transparent;border:0;border-radius:8px;padding:9px 12px;text-align:left;width:100%}.menu button:hover,dialog button:hover{background:#383838}
+.stage{height:calc(100dvh - 60px);margin-right:var(--reserve);overflow:auto;overscroll-behavior:contain;scrollbar-width:none;container-type:size;transition:margin-right 180ms ease-out}
+.stage::-webkit-scrollbar{display:none}.canvas{--board:min(calc(100cqw - 48px),1100px,max(270px,calc((100cqh - 125px)*1.3993)));--board-height:calc(var(--board)*.714634);--gutter:36px;position:relative;display:grid;grid-template-columns:repeat(2,var(--board));gap:var(--gutter);width:max-content;padding:max(16px,calc((100cqh - var(--board-height) - 70px)/2)) calc((100cqw - var(--board))/2) max(78px,calc((100cqh - var(--board-height) + 70px)/2))}
+.artboard{position:relative;width:var(--board);height:var(--board-height);margin:0}.artboard figcaption{position:absolute;bottom:100%;margin-bottom:6px;color:#aaa;font-size:11px}
+.checkout,.bloom{width:100%;height:100%;border-radius:clamp(7px,1vw,15px);position:relative;overflow:hidden}.checkout{background-image:url(f1.png);background-size:146.34146% 129.69283%;background-position:50% 36.2069%}
+.bloom{background:#faf7f3;color:#501127;container-type:inline-size;padding:6%}.brand{font:clamp(12px,3.7cqw,39px)/.96 Georgia,serif;letter-spacing:-.04em}.steps{font-size:clamp(8px,1.55cqw,15px);text-align:center;color:#805c68;margin:2% 0 3%}.bloom h2{font:clamp(20px,6.5cqw,76px)/1 Georgia,serif;margin:0 0 2%}.bloom p{font:clamp(10px,2.25cqw,24px)/1.3 Georgia,serif;margin:0 0 4%;color:#805c68}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.fields span{border:1px solid #e1d8da;border-radius:7px;padding:1.8% 3%;font-size:clamp(8px,1.55cqw,16px)}.bloom button{margin-top:4%;background:#501127;color:#fff;border:0;border-radius:6px;padding:1.8% 4%;font-size:clamp(8px,1.6cqw,16px)}
+.toolbar{position:fixed;z-index:2;bottom:clamp(12px,4.5vh,42px);left:calc((100% - var(--reserve))/2);transform:translateX(-50%);width:218px;height:56px;background:url(f1.png) -471px -664px;border-radius:19px;transition:left 180ms ease-out}
+.hit{position:absolute;background:transparent;border:0;border-radius:8px}.activity-toggle{right:5px;top:5px;width:48px;height:46px}.pin{right:4.7%;bottom:11.7%;width:5%;height:7%}
+.activity{position:fixed;right:8px;top:6px;bottom:6px;width:var(--panel);border-radius:18px;overflow:auto;background:#212121;z-index:4;animation:appear 180ms ease-out}
+dialog{padding:22px}dialog::backdrop{background:#0008}@keyframes appear{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+@media(max-width:780px){.app.open{--reserve:0px}.stage{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="comments.css">
+<div class="app">
+<header><button class="project" aria-expanded="false">Bloom checkout</button><nav class="menu" aria-label="Project menu" hidden><button id="home">All projects</button><button id="current">Bloom checkout</button></nav></header>
+<main class="stage" tabindex="0" aria-label="Scrollable Bloom Studio canvas">
+  <div class="canvas">
+    <figure class="artboard" id="order"><figcaption>01 · Your order</figcaption><div class="checkout" role="group" aria-label="Bloom Studio checkout preview"><button class="checkout-delivery" data-jump="delivery">Continue to delivery</button></div></figure>
+    <figure class="artboard" id="delivery"><figcaption>02 · Delivery</figcaption><div class="bloom"><div class="brand">BLOOM<br>STUDIO</div><div class="steps">✓ Your order ─── ● Delivery ─── ○ Payment</div><h2>Delivery details</h2><p>Where should we send your tulips?</p><div class="fields"><span>Full name</span><span>Phone number</span><span>Street address</span><span>Victoria Island, Lagos</span></div><button data-jump="payment">Continue to payment</button></div></figure>
+    <figure class="artboard" id="payment"><figcaption>03 · Payment</figcaption><div class="bloom"><div class="brand">BLOOM<br>STUDIO</div><div class="steps">✓ Your order ─── ✓ Delivery ─── ● Payment</div><h2>Payment</h2><p>Coral tulip bunch · ₦24,000</p><div class="fields"><span>Card number</span><span>Name on card</span><span>MM / YY</span><span>Security code</span></div><button data-jump="confirmation">Place order · ₦24,000</button></div></figure>
+    <figure class="artboard" id="confirmation"><figcaption>04 · Confirmation</figcaption><div class="bloom"><div class="brand">BLOOM<br>STUDIO</div><div class="steps">✓ Your order ─── ✓ Delivery ─── ✓ Payment</div><h2>Order confirmed</h2><p>Your coral tulips are headed to Victoria Island.</p><button data-jump="order">Back to your order</button></div></figure>
+  </div>
+</main>
+<div class="toolbar" role="group" aria-label="Review toolbar">
+  <button class="tool comment-tool" type="button" aria-label="Place comment pin" aria-pressed="false" title="Comment"><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5H3.5l1.7-4.4a8.5 8.5 0 1 1 15.3-4.1Z"/></svg></button>
+  <button class="tool screenshot-tool" type="button" aria-label="Place image comment" title="Add image" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-4 3 2 4-5 5 5"/></svg></button>
+  <button class="tool record-tool" type="button" aria-label="Place video comment" title="Record video" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="m16.5 10 5-4v12l-5-4"/></svg></button>
+  <button class="tool activity-toggle" type="button" aria-label="Toggle Activity" aria-controls="activity" aria-expanded="false" title="Activity"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M15 4v16"/></svg></button>
+</div>
+<p class="pin-hint" role="status" hidden>Click a spot on the work to comment · Esc to cancel</p>
+<aside class="activity" id="activity" aria-labelledby="activity-title" hidden>
+  <header class="activity-header">
+    <h2 id="activity-title">Activity</h2>
+    <span class="activity-viewers" aria-label="1 viewer"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>1</span>
+    <button class="activity-filter-icon" type="button" aria-label="Focus comment filters"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12m-8 6h4"/></svg></button>
+    <button class="close" type="button" aria-label="Close Activity">×</button>
+  </header>
+  <div class="activity-feed">
+    <div class="activity-brief" role="img" aria-label="Bloom checkout walkthrough preview, 48 seconds">
+      <img src="activity-brief.png" width="360" height="223" alt="">
+      <span class="brief-play" aria-hidden="true"></span>
+      <span class="brief-duration" aria-hidden="true">0:48</span>
+    </div>
+    <div class="activity-filters" role="group" aria-label="Filter comments"><button type="button" aria-pressed="true" data-filter="all">All</button><button type="button" aria-pressed="false" data-filter="unread">Unread</button><button type="button" aria-pressed="false" data-filter="unresolved">Unresolved</button></div>
+    <ul class="activity-list" aria-label="Comments"></ul>
+    <form class="activity-form">
+      <label class="visually-hidden" for="activity-input">Project comment</label>
+      <textarea id="activity-input" rows="1" maxlength="2000" placeholder="Comment something"></textarea>
+      <div class="activity-actions">
+        <button class="activity-text composer-tool" type="button" aria-label="Write comment"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 10h8m-8 4h5"/></svg></button>
+        <button class="activity-pin composer-tool" type="button" aria-label="Place comment pin"><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5H3.5l1.7-4.4a8.5 8.5 0 1 1 15.3-4.1Z"/></svg></button>
+        <button class="activity-record composer-tool" type="button" aria-label="Record video"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="m17 10 5-4v12l-5-4"/></svg></button>
+        <button class="activity-image composer-tool" type="button" aria-label="Add image"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m4 17 5-4 3 2 4-5 5 5"/></svg></button>
+        <button class="send" type="submit" aria-label="Post project comment" disabled><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+      </div>
+    </form>
+    <div class="activity-thread-body" hidden></div>
+  </div>
+</aside>
+<section class="comment-card" aria-label="Comment thread" hidden>
+  <ol class="thread-messages" hidden></ol>
+  <form>
+    <label class="visually-hidden" for="comment-input">Comment</label>
+    <textarea id="comment-input" rows="1" maxlength="2000" placeholder="Write a comment…"></textarea>
+    <div class="attachment-preview" hidden></div>
+    <div class="recording-setup" hidden>
+      <fieldset>
+        <legend>Record video</legend>
+        <div class="recording-sources">
+          <label><input type="radio" name="recording-source" value="screen" checked><span>Screen</span></label>
+          <label><input type="radio" name="recording-source" value="camera"><span>Camera</span></label>
+        </div>
+      </fieldset>
+      <div class="recording-footer">
+        <label class="recording-mic"><input type="checkbox" checked> Microphone</label>
+        <button class="recording-cancel" type="button">Cancel</button>
+        <button class="recording-start" type="button">Start recording</button>
+      </div>
+    </div>
+    <div class="recording-live" hidden>
+      <span class="recording-dot" aria-hidden="true"></span><span class="recording-state">Recording</span><output class="recording-time">0:00</output>
+      <button class="recording-pause" type="button">Pause</button><button class="recording-stop" type="button">Stop</button>
+    </div>
+    <div class="composer-actions" hidden>
+      <button class="composer-tool record-comment" type="button" aria-label="Record video" title="Record video" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="m17 10 5-4v12l-5-4"/></svg></button>
+      <button class="composer-tool attach-image" type="button" aria-label="Add image" title="Add image" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-4 3 2 4-5 5 5"/></svg></button>
+      <input class="attachment-input" type="file" accept="image/*" hidden>
+      <button class="cancel-edit" type="button" hidden>Cancel edit</button>
+    </div>
+    <button class="send" type="submit" aria-label="Post comment" title="Post comment" disabled><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+    <p class="composer-status" role="status" hidden></p>
+  </form>
+</section>
+</div>
+<dialog><h2>Your projects</h2><button id="back">Bloom checkout</button></dialog>
+<script src="project-data.js"></script><script>
+(async()=>{try{await loadProjectCanvas();for(const src of ['workspace-init.js','comments.js'])await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=reject;document.body.append(script)})}catch{document.body.textContent='This project could not be opened in this browser. ';const a=document.createElement('a');a.href='projects.html';a.textContent='All projects';document.body.append(a)}})();
+</script></html>

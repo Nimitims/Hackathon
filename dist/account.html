@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Show Your Work</title><style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at center,#181818 50%,#202020);color:#eee;font:500 16px Inter,system-ui,sans-serif}main{min-height:100svh;display:grid;place-items:center}form{width:min(334px,90vw);text-align:center}h1{font-size:18px;font-weight:500;margin:0 0 clamp(42px,14vh,145px)}fieldset{padding:0;border:0;display:grid;gap:12px;margin:0}input{width:100%;height:39px;border:1px solid #303030;border-radius:7px;background:#252525;color:#eee;padding:0 12px;font:13px inherit}footer{display:grid;justify-items:center;gap:12px;margin-top:clamp(32px,9vh,90px)}button{width:86%;min-height:44px;border:0;border-radius:24px;background:#4028bb;color:white;font:inherit;cursor:pointer}button+button{background:#2c2c2c}small{display:block;color:#aaa;margin-top:12px;font:12px system-ui}a{color:#c9bdff}
+
+.auth{width:min(440px,calc(100vw - 40px));margin:auto;text-align:center;position:relative;top:-13px}.auth h1{font:500 44px/1.1 Georgia,serif;margin:0 0 24px;letter-spacing:-1.4px}.auth button{height:48px;width:100%;margin:0;border-radius:24px;background:#303030}.auth .sso{margin-top:16px;background:#242424}.division{display:flex;align-items:center;gap:12px;color:#999;font-size:12px;margin:16px 0}.division:before,.division:after{content:"";height:1px;background:#333;flex:1}.auth label.field{display:grid;gap:8px;text-align:left;margin:16px 0;font-size:12px}.auth input{height:48px;background:#191919;border:1px solid #303030;padding:0 12px}.auth .primary{height:44px;width:min(288px,100%);background:#4028bb;border-radius:12px;margin:48px auto 0}.auth p{font-size:13px;color:#aaa}.auth .legal{max-width:300px;margin:20px auto 0;font-size:12px}.auth .plain{display:inline;width:auto;height:auto;min-height:0;background:transparent;color:#ddd;text-decoration:underline;font-size:13px}.auth .portrait{display:block;width:96px;height:96px;margin:48px auto 52px;cursor:pointer}.portrait img{width:100%;height:100%;border-radius:50%;object-fit:cover}.auth [hidden]{display:none}.auth .provider{font-weight:700;margin-right:8px}.auth .google{color:#4285f4}.auth.profile .primary{margin-top:34px}.auth.profile{top:-62px}@media(max-height:720px){.auth,.auth.profile{top:0;margin:24px auto}}
+</style><link rel="stylesheet" href="auth-match.css"><main id="account"><form class="auth" id="account-form"><h1>Create your account</h1>
+<button class="email" type="button">Continue with email</button>
+<button class="sso" type="button" disabled title="Single sign-on requires a connected identity provider"><span class="provider" aria-hidden="true"></span>Single sign-on unavailable in demo</button>
+<div class="division">or sign up with email</div>
+<label class="field">Email<input name="email" type="email" autocomplete="off" placeholder="Email address" required></label>
+<label class="field">Demo password<input name="password" type="password" autocomplete="off" placeholder="Use a made-up password" required></label>
+<button class="primary">Continue</button><p>Already have an account? <a href="#login">Log in</a></p>
+<p class="legal">Local prototype. Use sample details. Credentials are discarded when you continue.</p></form></main>
+<template id="profile-template"><form class="auth profile"><h1>What should we call you?</h1><p>This is how your name will appear in feedback and comments.</p>
+<label class="portrait"><img src="account-avatar.png" alt=""><input type="file" aria-label="Choose profile photo" accept="image/png,image/jpeg,image/webp"></label>
+<input aria-label="Display name" placeholder="Display name" required maxlength="80" autocomplete="nickname"><button class="primary">Continue</button>
+<p role="status"></p></form></template>
+<script>
+const container=document.querySelector('main');
+const original=document.querySelector('#account-form').cloneNode(true);
+function enterProjects(){location.assign('projects.html')}
+function renderAccount(){
+  const form=original.cloneNode(true);
+  const login=location.hash==='#login';
+  container.replaceChildren(form);
+  if(login){
+    form.classList.add('login');
+    form.querySelector('h1').textContent='Log in';
+    form.querySelector('.division').textContent='or log in with email';
+    form.querySelector('.primary').textContent='Log in';
+    const prompt=form.querySelector('p');
+    const switcher=document.createElement('a');
+    switcher.href='#signup';switcher.textContent='Create an account';
+    prompt.replaceChildren('New here? ',switcher);
+  }
+  form.querySelector('.email').onclick=()=>form.elements.email.focus();
+  form.onsubmit=e=>{
+    e.preventDefault();
+    form.elements.password.value='';
+    try{if(login && sessionStorage.getItem('reviewer-display-name')){enterProjects();return}}catch{}
+    location.hash='profile';
+  };
+}
+function renderProfile(){
+  container.replaceChildren(document.querySelector('#profile-template').content.cloneNode(true));
+  const form=container.querySelector('form'),name=form.querySelector('[autocomplete=nickname]'),photo=form.querySelector('[type=file]'),image=form.querySelector('img'),status=form.querySelector('[role=status]');
+  let avatar='';
+  try{name.value=sessionStorage.getItem('reviewer-display-name')||'';image.src=sessionStorage.getItem('reviewer-avatar')||image.src}catch{}
+  name.oninput=()=>name.setCustomValidity('');
+  photo.onchange=async()=>{
+    const file=photo.files[0];if(!file)return;
+    const url=URL.createObjectURL(file),candidate=new Image();candidate.src=url;
+    try{
+      await candidate.decode();
+      const canvas=document.createElement('canvas');canvas.width=canvas.height=96;
+      const side=Math.min(candidate.naturalWidth,candidate.naturalHeight);
+      canvas.getContext('2d').drawImage(candidate,(candidate.naturalWidth-side)/2,(candidate.naturalHeight-side)/2,side,side,0,0,96,96);
+      avatar=canvas.toDataURL('image/png');image.src=avatar;status.textContent='Photo ready.';
+    }catch{status.textContent='Choose a readable JPG, PNG or WebP image.'}finally{URL.revokeObjectURL(url)}
+  };
+  form.onsubmit=e=>{
+    e.preventDefault();
+    if(!name.value.trim()){name.setCustomValidity('Enter your display name.');name.reportValidity();return}
+    try{sessionStorage.setItem('reviewer-display-name',name.value.trim());if(avatar)sessionStorage.setItem('reviewer-avatar',avatar);enterProjects()}
+    catch{status.textContent='Your browser could not save your profile. Allow session storage and try again.'}
+  };
+}
+function renderInvitation(){
+  const section=document.createElement('section');section.className='invite';
+  const heading=document.createElement('h1'),action=document.createElement('a');
+  section.append(heading);container.replaceChildren(section);
+  try{
+    const data=JSON.parse(decodeURIComponent(location.hash.slice(8)));
+    const url=new URL(data.project[1]);
+    if(!['https:','http:'].includes(url.protocol)||!Array.isArray(data.brief))throw Error();
+    heading.textContent=String(data.project[0]);
+    for(const line of data.brief){const p=document.createElement('p');p.textContent=String(line);section.append(p)}
+    action.href=url.href;action.textContent='Open the work';
+  }catch{heading.textContent='This invitation could not be opened';action.href='projects.html';action.textContent='Go to Projects'}
+  section.append(action);
+}
+function route(){
+  if(location.hash==='#new'){location.replace('new-project.html');return}
+  if(location.hash.startsWith('#review='))renderInvitation();
+  else if(location.hash==='#profile')renderProfile();
+  else renderAccount();
+  document.title=container.querySelector('h1').textContent+' · Show Your Work';
+}
+window.addEventListener('hashchange',()=>{route();const h=container.querySelector('h1');if(h){h.tabIndex=-1;h.focus()}});
+route();
+</script></html>
